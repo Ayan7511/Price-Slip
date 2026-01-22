@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uplivez Media Management - Pricing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background-color: #f9fafb;
+        color: #1a1a1a;
+        padding: 18px 12px;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-bottom: 14px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, rgba(255,140,0,0.03), rgba(0,0,0,0));
+        position: relative;
+        overflow: visible;
+    }
+
+    
+    .header::before {
+        content: "";
+        position: absolute;
+        left: -40px;
+        top: -36px;
+        width: 220px;
+        height: 140px;
+        background: radial-gradient(closest-side at 20% 30%, rgba(255,200,140,0.20), rgba(255,140,0,0.06) 40%, transparent 60%);
+        filter: blur(18px);
+        transform: rotate(-12deg);
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+
+    .header::after {
+        content: "";
+        position: absolute;
+        right: -36px;
+        top: -20px;
+        width: 160px;
+        height: 100px;
+        background: radial-gradient(closest-side at 70% 30%, rgba(200,230,255,0.16), rgba(130,200,255,0.04) 40%, transparent 65%);
+        filter: blur(14px);
+        transform: rotate(8deg);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .logo {
+        width: 170px;
+        height: 170px;
+        margin: 0;
+        background-color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #555;
+        font-weight: 600;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        overflow: visible;
+        box-shadow: 0 20px 48px rgba(255,140,0,0.20), 0 6px 18px rgba(0,0,0,0.08);
+        border: 8px solid rgba(255,140,0,0.12);
+        position: relative;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+        z-index: 2;
+    }
+
+    .logo::before {
+        content: "";
+        position: absolute;
+        left: -40px;
+        top: -40px;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, rgba(255,160,80,0.22), rgba(255,140,0,0.08) 36%, transparent 52%);
+        filter: blur(16px);
+        z-index: -1;
+        transform: rotate(-8deg);
+    }
+
+    .logo::after {
+        content: "";
+        position: absolute;
+        right: -10px;
+        bottom: -10px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #fff1e6, #ffb366);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+        transform: translateZ(0);
+    }
+
+    .logo:hover {
+        transform: translateY(-8px) scale(1.03) rotate(-1deg);
+        box-shadow: 0 28px 64px rgba(255,140,0,0.26), 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .brand {
+        text-align: left;
+        background: rgba(255,140,0,0.04);
+        padding: 8px 12px;
+        border-radius: 10px;
+        position: relative;
+        z-index: 3;
+    }
+
+    h1 {
+        font-family: 'Nunito', 'Poppins', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #2b2b2b;
+        margin: 0;
+        line-height: 1.02;
+        letter-spacing: 0.2px;
+    }
+
+    .header p {
+        margin-top: 4px;
+        color: #666;
+        font-size: 12px;
+    }
+
+    .pricing-table {
+        max-width: 1000px;
+        margin: 0 auto;
+        border-collapse: collapse;
+        width: 100%;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #ff8c00;
+        color: white;
+    }
+
+    thead th {
+        padding: 10px 8px;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+    tbody td {
+        padding: 8px 6px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 13px;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #fdf4e7;
+    }
+
+    tbody tr:hover {
+        background-color: #fff6eb;
+        transition: 0.3s ease;
+    }
+
+    .section-title {
+        text-align: center;
+        margin: 18px 0 10px;
+        font-size: 18px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .services {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .services table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .services th {
+        background-color: #ff8c00;
+        color: white;
+        padding: 8px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .services td {
+        padding: 8px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 13px;
+    }
+
+    .contact {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 12px;
+        color: #555;
+    }
+
+    .contact a {
+        color: #ff8c00;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        thead {
+            display: none;
+        }
+
+        .pricing-table, tbody, tr, td {
+            display: block;
+            width: 100%;
+        }
+
+        tr {
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        td {
+            text-align: left;
+            padding: 10px 16px;
+            border: none;
+        }
+
+        td:before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #ff8c00;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .header {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .brand {
+            text-align: center;
+        }
+
+        .logo {
+            width: 130px;
+            height: 130px;
+        }
+    }
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    @media print {
+        body {
+            padding: 6mm;
+            background: white;
+            color: #000;
+        }
+
+        .pricing-table, .services {
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+        }
+
+        h1 {
+            font-size: 16px;
+        }
+
+        .header p { font-size: 11px; }
+
+        thead th, tbody td, .services th, .services td {
+            padding: 6px 4px !important;
+            font-size: 11px !important;
+        }
+
+        .section-title { margin: 10px 0 6px; font-size: 14px; }
+
+        .contact { font-size: 11px; margin-top: 8px; }
+
+        table, tr, td { page-break-inside: avoid; }
+    }
+</style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="WhatsApp Image 2026-01-18 at 22.20.27.jpeg" alt="Uplivez Media Management Logo">
+        </div>
+        <div class="brand">
+            <h1>Uplivez Media Management</h1>
+            <p>Professional Content Editing & Management Packages</p>
+        </div>
+    </div>
+
+    <table class="pricing-table">
+        <thead>
+            <tr>
+                <th>Package</th>
+                <th>Essential</th>
+                <th>Pro</th>
+                <th>Elite</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Price (INR / Month)</td>
+                <td>₹7,000</td>
+                <td>₹15,000</td>
+                <td>₹22,000</td>
+            </tr>
+            <tr>
+                <td>Edited Videos / Month</td>
+                <td>12 Reels</td>
+                <td>20 Reels</td>
+                <td>30 Reels</td>
+            </tr>
+            <tr>
+                <td>Content Sourcing</td>
+                <td>Client Timestamps</td>
+                <td>Mixed Sourcing (client + team) </td>
+                <td> Full Timestamping (Our Team Handles Everything)</td>
+            </tr>
+            <tr>
+                <td>Thumbnail Design</td>
+                <td>No</td>
+                <td>Basic</td>
+                <td>Premium CTR-Focused</td>
+            </tr>
+            <tr>
+                <td>Captions + Motion Graphics</td>
+                <td>Yes (BASIC)</td>
+                <td>Yes (BASIC)</td>
+                <td>Advanced</td>
+            </tr>
+            <tr>
+                <td>Posting / Uploading</td>
+                <td>No</td>
+                <td>Scheduled Posting</td>
+                <td>Best-time Optimization</td>
+            </tr>
+            <tr>
+                <td>Performance Analytics</td>
+                <td>No</td>
+                <td>Weekly Report</td>
+                <td>Weekly Report + Monthly Meeting</td>
+            </tr>
+            <tr>
+                <td>Revisions</td>
+                <td>2 / Video</td>
+                <td>3 / Video</td>
+                <td>10 / Video</td>
+            </tr>
+            <tr>
+                <td>Dedicated Project Manager</td>
+                <td>No</td>
+                <td>Yes</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>Priority Support</td>
+                <td>No</td>
+                <td>Fast Reply</td>
+                <td>Same-Day Priority</td>
+            </tr>
+        </tbody>
+    </table>
+     <h3 class="section-title">Additional Billable Services</h3>
+
+    <div class="services">
+        <table>
+            <thead>
+                <tr>
+                    <th style="text-align: center;">Service</th>
+                    <th style="text-align: center;">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>14 days paid trial </td>
+                    <td>₹7,000</td>
+                </tr>
+                <tr>
+                    <td>Long-form Editing (YT Videos)</td>
+                    <td>₹3,500 – ₹4,000 per video</td>
+                </tr>
+                <tr>
+                    <td>Thumbnail Pack (10 thumbnails)</td>
+                    <td>₹3,000</td>
+                </tr>
+                <tr>
+                    <td>Timestamps + Clip Extraction</td>
+                    <td>₹300 per timestamped minute</td>
+                </tr>
+                <tr>
+                    <td>Rush Delivery (24 hours)</td>
+                    <td>+40% of cost</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="contact">
+        <p>📧 Email: <a href="mailto:uplivezmediamanagement@gmail.com">uplivezmediamanagement@gmail.com</a></p>
+        <p>📸 Instagram: <a href="#">uplivezmedia.in</a></p>
+    </div>
+</body>
+</html>
